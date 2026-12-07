@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odama Hoş Geldin · Portfolyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="room" id="room">
+    <div class="scene" id="scene">
+
+      <!-- ===== DUVAR & ZEMİN ===== -->
+      <div class="wall" aria-hidden="true"></div>
+      <div class="baseboard" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <!-- Pencere: gece şehir manzarası -->
+      <div class="window obj" id="window">
+        <div class="sky">
+          <button class="moon" id="moon" aria-label="Ay / güneş"></button>
+          <i class="star" style="left:15%;top:20%"></i>
+          <i class="star" style="left:70%;top:15%;animation-delay:.6s"></i>
+          <i class="star" style="left:40%;top:55%;animation-delay:1.2s"></i>
+          <i class="star" style="left:82%;top:62%;animation-delay:.3s"></i>
+          <div class="city"></div>
+        </div>
+        <div class="frame-x"></div><div class="frame-y"></div>
+        <button class="curtain l" aria-label="Perdeyi aç / kapat"></button><button class="curtain r" aria-label="Perdeyi aç / kapat"></button>
+      </div>
+
+      <!-- Duvardaki tablolar -->
+      <div class="painting obj pt-don" aria-hidden="true">
+        <svg viewBox="0 0 150 100" preserveAspectRatio="xMidYMid slice">
+          <rect width="150" height="100" fill="#0d0d0f" />
+          <g fill="#b3262e">
+            <path d="M0 8 L74 20 L72 23 L0 15Z" /><path d="M0 20 L80 30 L78 33 L0 27Z" />
+            <path d="M0 33 L70 40 L69 43 L0 39Z" /><path d="M0 46 L76 52 L75 55 L0 52Z" />
+            <path d="M0 60 L64 63 L63 66 L0 66Z" /><path d="M0 73 L72 74 L71 77 L0 79Z" />
+            <path d="M0 86 L60 85 L60 88 L0 92Z" />
+          </g>
+          <!-- figür: posterize portre -->
+          <path d="M84 100 Q86 74 104 68 L132 66 Q150 72 150 100Z" fill="#111" />
+          <path d="M100 70 L116 82 L130 68 L124 100 L106 100Z" fill="#e9eef0" />
+          <path d="M108 80 L116 84 L124 79 L124 86 L116 84 L108 88Z" fill="#111" />
+          <path d="M96 36 Q96 14 116 12 Q136 12 138 34 Q140 52 132 62 Q124 72 114 72 Q102 70 98 58 Q94 48 96 36Z" fill="#c9d3d6" />
+          <path d="M96 36 Q96 14 116 12 Q136 12 138 34 Q130 22 116 22 Q104 22 100 34Z" fill="#5d6a70" />
+          <path d="M104 40 Q110 37 116 40 M122 40 Q128 37 134 40" stroke="#1d2326" stroke-width="2.6" fill="none" />
+          <path d="M114 44 Q112 54 117 56 M108 62 Q117 66 128 61" stroke="#1d2326" stroke-width="2" fill="none" />
+          <path d="M98 46 Q104 60 114 70 L100 64Z M134 44 Q132 58 126 66 L136 54Z" fill="#7d8a90" />
+          <circle cx="134" cy="92" r="5.5" fill="#e23b2e" />
+        </svg>
+      </div>
+
+      <div class="painting obj pt-ata" aria-hidden="true">
+        <svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice">
+          <rect width="48" height="120" fill="#d3121f" />
+          <g><rect x="48" width="42" height="120" fill="#1d2a6b" />
+            <rect x="52" width="7" height="120" fill="#f5d000" /><rect x="66" width="7" height="120" fill="#f5d000" /><rect x="80" width="7" height="120" fill="#f5d000" /></g>
+          <circle cx="20" cy="38" r="12" fill="#fff" /><circle cx="23.5" cy="38" r="9.6" fill="#d3121f" />
+          <path d="M32 38 l7.2 -2.3 -4.4 6.1 0 -7.6 4.4 6.1Z" fill="#fff" />
+          <!-- koltuk -->
+          <path d="M16 120 L16 78 Q16 68 26 68 L68 68 Q78 68 78 78 L78 120Z" fill="#6b2f1f" />
+          <rect x="12" y="80" width="14" height="40" rx="6" fill="#7e3b27" /><rect x="68" y="80" width="14" height="40" rx="6" fill="#7e3b27" />
+          <!-- figür -->
+          <path d="M26 120 L28 72 Q32 60 46 58 Q60 60 64 72 L68 120Z" fill="#1d2233" />
+          <path d="M41 60 L47 76 L53 60Z" fill="#f4f1ea" /><path d="M46 62 L48 62 L49 76 L47 78 L45 76Z" fill="#8f1820" />
+          <path d="M30 108 L64 108 L64 120 L30 120Z" fill="#3a3e4c" />
+          <rect x="22" y="80" width="18" height="7" rx="3.5" fill="#1d2233" /><rect x="54" y="80" width="18" height="7" rx="3.5" fill="#1d2233" />
+          <circle cx="21" cy="84" r="3.4" fill="#e9c2a0" /><circle cx="73" cy="84" r="3.4" fill="#e9c2a0" />
+          <rect x="43.5" y="50" width="6" height="8" fill="#e3b693" />
+          <ellipse cx="46.5" cy="44" rx="8" ry="9.5" fill="#e9c2a0" />
+          <path d="M38.5 42 Q39 33 46.5 33 Q54 33 54.5 42 Q52 37 46.5 37 Q41 37 38.5 42Z" fill="#e8e6e1" />
+          <path d="M42 44 h3 M48 44 h3" stroke="#3b2a22" stroke-width="1.1" />
+        </svg>
+      </div>
+
+      <div class="painting obj pt-tennis" aria-hidden="true">
+        <svg viewBox="0 0 90 120" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="strings" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0 H3 M0 0 V3" stroke="#f3efe6" stroke-width=".5" /></pattern>
+          </defs>
+          <rect width="90" height="120" fill="#1f6b5c" />
+          <path d="M0 0 H55 L35 45 L0 38Z" fill="#3b8a3a" /><path d="M55 0 H90 V30 L60 25Z" fill="#1d2a66" />
+          <path d="M90 30 V120 H55 L70 60Z" fill="#c22f25" />
+          <g>
+            <g transform="rotate(-24 34 40)">
+              <ellipse cx="34" cy="34" rx="17" ry="24" fill="#2c7a4b" /><ellipse cx="34" cy="34" rx="17" ry="24" fill="url(#strings)" />
+              <ellipse cx="34" cy="34" rx="17" ry="24" fill="none" stroke="#c9482c" stroke-width="3" />
+              <path d="M30 57 L34 66 L38 57" fill="none" stroke="#d9a35a" stroke-width="2.4" />
+              <rect x="31.5" y="66" width="5" height="34" rx="2" fill="#18181c" />
+            </g>
+            <g transform="rotate(22 58 40)">
+              <ellipse cx="58" cy="32" rx="16" ry="23" fill="#2d2a63" /><ellipse cx="58" cy="32" rx="16" ry="23" fill="url(#strings)" />
+              <ellipse cx="58" cy="32" rx="16" ry="23" fill="none" stroke="#d9a35a" stroke-width="3" />
+              <path d="M54 54 L58 63 L62 54" fill="none" stroke="#d9a35a" stroke-width="2.4" />
+              <rect x="55.5" y="63" width="5" height="34" rx="2" fill="#18181c" />
+            </g>
+          </g>
+          <g>
+            <circle cx="44" cy="88" r="8" fill="#d6ef3a" />
+            <path d="M37 84 Q44 88 51 84 M37 93 Q44 89 51 93" stroke="#f7fbe0" stroke-width="1.1" fill="none" />
+          </g>
+          <ellipse cx="44" cy="98" rx="7" ry="1.8" fill="rgba(0,0,0,.35)" />
+        </svg>
+      </div>
+
+      <!-- Lambader (odanın ışığı) -->
+      <div class="lamp obj">
+        <svg viewBox="0 0 280 400" role="button" aria-label="Lambayı aç / kapat">
+          <defs>
+            <radialGradient id="goldIn" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff3b0" /><stop offset=".45" stop-color="#ffc94a" /><stop offset="1" stop-color="#b9781c" /></radialGradient>
+          </defs>
+          <g class="lamp-hit">
+          <path d="M40 388 C 34 220, 70 46, 214 58" fill="none" stroke="#141417" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M40 388 C 34 220, 70 46, 214 58" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2" />
+          <ellipse cx="40" cy="393" rx="28" ry="6.5" fill="#0e0e10" />
+          <rect x="12" y="386" width="56" height="7" rx="3" fill="#1b1b1f" />
+          <rect x="34" y="372" width="11" height="16" rx="2" fill="#1b1b1f" />
+          <path d="M172 100 A44 42 0 0 1 260 100 Z" fill="#141417" />
+          <path d="M180 92 A36 34 0 0 1 206 64" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2" />
+          <ellipse class="lamp-in" cx="216" cy="100" rx="44" ry="8" fill="url(#goldIn)" />
+          <ellipse class="lamp-bulb" cx="216" cy="101" rx="16" ry="4" fill="#fffbe6" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- ===== PROJE RAFI (masaya bağlı) ===== -->
+      <div class="rack obj" id="rack">
+        <div class="rack-top"><span class="rack-paint">Projelerim</span></div>
+        <div class="rack-row cd-row"><div class="cases" id="cases"></div></div>
+      </div>
+
+      <!-- Kasa (masanın altında, sol tarafta) -->
+      <div class="tower obj" id="tower">
+        <div class="bay">
+          <div class="slit"></div>
+          <span class="read-led"></span>
+          <button class="eject-btn" id="ejectBtn" title="CD'yi çıkar" aria-label="CD'yi çıkar"></button>
+          <div class="tray" id="tray"><div class="tray-disc" id="trayDisc"></div></div>
+        </div>
+        <div class="bay floppy" aria-hidden="true"><div class="slit"></div></div>
+        <div class="tower-leds" aria-hidden="true"><i class="pwr"></i><i class="hdd"></i></div>
+        <div class="power-btn" aria-hidden="true"></div>
+        <div class="vents" aria-hidden="true"></div>
+      </div>
+
+      <!-- ===== BİLGİSAYAR MASASI ===== -->
+      <div class="desk obj">
+        <div class="desk-top" aria-hidden="true"></div>
+        <div class="desk-edge"></div>
+        <div class="desk-leg l"></div>
+        <div class="pedestal">
+          <div class="drawer-wrap" id="cvDrawer">
+            <div class="drawer-inside">
+              <button class="cv-paper" id="cvPaper" aria-label="CV'mi aç">
+                <span class="cv-mini-wrap" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button class="drawer-front" id="drawerFront" aria-label="Masanın gözünü aç"><span class="drawer-label">CV</span></button>
+          </div>
+          <i></i><i></i>
+        </div>
+      </div>
+
+      <!-- CRT Monitör -->
+      <div class="monitor obj" id="monitor">
+        <div class="mon-case">
+          <div class="mon-bezel">
+            <div class="screen off" id="screen" aria-live="polite" title="Ekrana yakınlaş">
+              <canvas id="static" width="160" height="120" aria-hidden="true"></canvas>
+              <div class="bios" id="bios"></div>
+              <div class="os" id="os">
+                <div class="icons" aria-hidden="true">
+                  <div class="icon"><span>🖥️</span>Bilgisayarım</div>
+                  <div class="icon"><span>📁</span>Projeler</div>
+                  <div class="icon"><span>🗑️</span>Çöp</div>
+                </div>
+                <div class="win" id="win"></div>
+                <div class="taskbar">
+                  <span class="start">▶ BAŞLAT</span>
+                  <span class="task" id="taskName">merhaba.txt</span>
+                  <span class="clock" id="clock">00:00</span>
+                </div>
+              </div>
+              <div class="scanlines" aria-hidden="true"></div>
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="mon-chin">
+            
+            <span class="mon-led" id="monLed"></span>
+          </div>
+          <div class="sticky s1" aria-hidden="true">TODO:<br />iş bul</div>
+        </div>
+        <div class="mon-stand" aria-hidden="true"></div>
+      </div>
+
+      <!-- Klavye & fare -->
+      <div class="keyboard obj" aria-hidden="true"><div class="keys"></div></div>
+      <div class="mouse-obj obj" aria-hidden="true"></div>
+      <!-- Kupalar -->
+      <a class="mug obj gh" id="githubMug" href="#" target="_blank" rel="noopener" aria-label="GitHub profilim">
+        <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mug-handle" aria-hidden="true"></span>
+        <span class="mug-body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </span>
+        <span class="mug-shadow" aria-hidden="true"></span>
+        <span class="mug-tag">GitHub ↗</span>
+      </a>
+      <a class="mug obj li" id="linkedinMug" href="#" target="_blank" rel="noopener" aria-label="LinkedIn profilim">
+        <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mug-handle" aria-hidden="true"></span>
+        <span class="mug-body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        </span>
+        <span class="mug-shadow" aria-hidden="true"></span>
+        <span class="mug-tag">LinkedIn ↗</span>
+      </a>
+
+      <!-- ===== SEN: masada oturan genç (yandan) ===== -->
+      <div class="kid obj typing" id="kid" role="img" aria-label="Ben (animasyon hâli), masada bilgisayar başında">
+        <div class="bubble" id="bubble"></div>
+        <svg class="kid-svg" viewBox="0 0 160 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="discG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e8ecf4" /><stop offset=".35" stop-color="#a5f3fc" />
+              <stop offset=".6" stop-color="#f0abfc" /><stop offset="1" stop-color="#fde68a" />
+            </linearGradient>
+            <radialGradient id="crownG">
+              <stop offset="0" class="crown-stop" stop-opacity=".95" /><stop offset=".55" class="crown-stop" stop-opacity=".7" /><stop offset="1" class="crown-stop" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- sandalye ayağı -->
+          <g class="chair">
+            <rect x="74" y="188" width="8" height="26" fill="#4a4a55" />
+            <path d="M78 214 L36 224 M78 214 L118 224 M78 214 L56 231 M78 214 L100 231" stroke="#33333d" stroke-width="5" stroke-linecap="round" />
+            <circle cx="36" cy="226" r="5" fill="#1d1d22" /><circle cx="118" cy="226" r="5" fill="#1d1d22" />
+            <circle cx="56" cy="233" r="5" fill="#1d1d22" /><circle cx="100" cy="233" r="5" fill="#1d1d22" />
+          </g>
+
+          <!-- bacaklar: dizler masaya doğru, bize baldırlar ve topuklar dönük -->
+          <g class="leg far">
+            <rect class="pants" x="104" y="180" width="13" height="30" rx="5" />
+            <g transform="translate(101 202)">
+              <path d="M0 16 L0 6 Q0 1 6 1 L11 1 Q14 -3 19 -4 Q23 -4 23 0 L23 16Z" fill="#141416" />
+              <path d="M13 3 L15 11 M16.5 1.5 L18.5 10 M20 .5 L21.5 8.5" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round" />
+              <rect x="3.5" y="1.5" width="4.5" height="7" rx="1.5" fill="#f4f4f4" />
+              <rect x="-1" y="15" width="25" height="4" rx="1.5" fill="#8a5a36" />
+            </g>
+          </g>
+          <g class="leg near">
+            <rect class="pants" x="86" y="184" width="13" height="30" rx="5" />
+            <g transform="translate(83 206)">
+              <path d="M0 16 L0 6 Q0 1 6 1 L11 1 Q14 -3 19 -4 Q23 -4 23 0 L23 16Z" fill="#141416" />
+              <path d="M13 3 L15 11 M16.5 1.5 L18.5 10 M20 .5 L21.5 8.5" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round" />
+              <rect x="3.5" y="1.5" width="4.5" height="7" rx="1.5" fill="#f4f4f4" />
+              <rect x="-1" y="15" width="25" height="4" rx="1.5" fill="#8a5a36" />
+            </g>
+          </g>
+          <!-- oturak -->
+          <path d="M34 178 Q34 170 46 170 L112 170 Q122 170 122 178 L122 186 Q122 192 112 192 L44 192 Q34 192 34 186Z" fill="#2a2440" />
+
+          <!-- üst gövde (3/4 arkadan, sağa/monitöre dönük) -->
+          <g class="upper">
+            <!-- sağ kol (uzak, klavyeye uzanıyor) -->
+            <g class="arm armF">
+              <rect class="shirt" x="103" y="97" width="14" height="54" rx="7" />
+              <rect class="shirt-dark" x="103" y="143" width="14" height="8" rx="3" />
+              <circle class="skin" cx="110" cy="157" r="6.5" />
+            </g>
+            <!-- gövde: sağ yanda hafif göbek -->
+            <path class="shirt" d="M52 98 Q64 88 80 88 Q96 88 106 96 Q114 106 114 122 Q125 140 122 160 Q119 175 108 182 L50 182 Q42 172 43 150 Q42 120 46 108 Q48 101 52 98Z" />
+            <path d="M106 96 Q114 106 114 122 Q125 140 122 160 Q119 175 108 182 L101 182 Q109 160 105 130 Q103 110 106 96Z" fill="rgba(255,255,255,.06)" />
+            <path class="shirt-dark" d="M44 172 Q80 180 120 170 L116 180 Q80 189 47 182Z" />
+            <!-- kapüşon -->
+            <path class="shirt-dark" d="M58 97 Q78 85 98 94 Q96 114 78 117 Q60 114 58 97Z" />
+            <path d="M65 99 Q78 92 91 97 Q89 108 78 110 Q67 108 65 99Z" fill="rgba(0,0,0,.35)" />
+            <!-- sırt baskısı: kartal & dağ manzarası -->
+            <g class="print">
+              <rect x="64" y="120" width="30" height="2.2" rx="1" fill="#7f93b3" />
+              <rect x="68" y="124" width="22" height="2.4" rx="1.2" fill="#d9c8a8" />
+              <rect x="63" y="129" width="32" height="20" fill="#cdb894" />
+              <path d="M63 136 Q70 132 76 135 L95 133 L95 129 L63 129Z" fill="#8e7a68" opacity=".7" />
+              <path d="M63 149 L63 142 L70 137 L75 141 L81 134 L88 140 L95 136 L95 149Z" fill="#5f7698" />
+              <path d="M63 149 L68 144 L74 147 L80 142 L86 147 L95 143 L95 149Z" fill="#3f5576" />
+              <path d="M74 133 Q78 129 82 132 Q86 129 90 133 Q86 132 82 134 Q78 132 74 133Z" fill="#4b5f80" />
+              <rect x="64" y="151" width="30" height="1.4" rx=".7" fill="#7f93b3" opacity=".8" />
+            </g>
+            <rect class="skin" x="70" y="68" width="15" height="21" rx="4" />
+
+            <!-- sol kol (yakın; CD'yi bu el tutar) -->
+            <g class="arm armN">
+              <rect class="shirt" x="43" y="97" width="14" height="57" rx="7" />
+              <rect class="shirt-dark" x="43" y="146" width="14" height="8" rx="3" />
+              <circle class="skin hand" cx="50" cy="159" r="6.5" />
+              <g class="held">
+                <circle cx="50" cy="169" r="12" fill="url(#discG)" stroke="rgba(0,0,0,.3)" stroke-width="1" />
+                <circle cx="50" cy="169" r="5" class="held-label" />
+                <circle cx="50" cy="169" r="1.8" fill="#1a1430" />
+              </g>
+            </g>
+            <circle class="shoulder-pt" cx="50" cy="100" r=".5" fill="none" />
+
+            <g class="head">
+              <g transform="translate(4 -4)">
+                <!-- 3/4 arkadan kafa: tepesi hafif dökük -->
+                <g class="head-back">
+                  <circle class="skin" cx="74" cy="56" r="23" />
+                  <circle class="skin" cx="97" cy="60" r="2.6" />
+                  <path class="hair" d="M51 56 Q48 29 74 29 Q95 29 99 46 Q93 44 88 47 Q85 52 86 60 Q84 72 74 78 Q58 80 52 68 Q49 62 51 56Z" />
+                  <ellipse class="crown" cx="70" cy="37" rx="11" ry="6.5" fill="url(#crownG)" />
+                  <path class="hair-thin" d="M63 35 Q67 32 71 34 M70 39 Q74 35 78 37 M65 39 Q68 37 70 39 M72 33 Q75 31 77 33" />
+                  <path d="M56 48 Q64 44 72 47 M56 60 Q64 57 72 59" stroke="rgba(0,0,0,.18)" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                  <ellipse class="skin" cx="86.5" cy="59" rx="3.6" ry="5.4" />
+                  <path d="M86 56 Q88 59 86 62" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2" />
+                  <g class="glasses"><line x1="88" y1="54" x2="98" y2="53" stroke="#1a1430" stroke-width="1.8" /><path d="M98 48 L99 58" stroke="#1a1430" stroke-width="2" /></g>
+                </g>
+                <!-- dönünce yüz (profil) -->
+                <g class="head-face">
+              <path class="hair" d="M51 56 Q48 30 72 30 Q92 29 98 46 L52 72 Q49 64 51 56Z" />
+              <circle class="skin" cx="74" cy="56" r="23" />
+              <circle class="skin" cx="97" cy="61" r="3.6" />
+              <circle class="skin" cx="67" cy="58" r="5.2" />
+              <path d="M66 55 Q69 58 66 61" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.4" />
+              <g class="eyes"><ellipse cx="87" cy="53" rx="2.7" ry="3.5" fill="#1a1430" /><circle cx="88" cy="51.6" r=".9" fill="#fff" /></g>
+              <path d="M83 46 Q88 44 92 46" fill="none" stroke="#3a2418" stroke-width="1.6" stroke-linecap="round" />
+              <ellipse cx="84" cy="64" rx="4" ry="2.2" fill="#ff7aa8" opacity=".45" />
+              <path d="M88 69.5 Q92 72 95.5 68.5" fill="none" stroke="#1a1430" stroke-width="1.8" stroke-linecap="round" />
+              <g class="glasses">
+                <circle cx="87" cy="53" r="6.5" fill="none" stroke="#1a1430" stroke-width="1.8" />
+                <line x1="80.5" y1="52" x2="68" y2="54" stroke="#1a1430" stroke-width="1.8" />
+              </g>
+              <path class="hair" d="M50 58 Q46 28 74 29 Q96 30 100 48 Q94 41 86 43 Q82 48 75 44 Q72 50 64 48 Q62 56 58 62 Q54 74 50 58Z" />
+                  <ellipse class="crown" cx="69" cy="31.5" rx="7" ry="3" fill="url(#crownG)" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- sandalye sırtı -->
+          <g class="chair-back">
+            <path d="M50 134 Q50 124 60 124 L98 125 Q108 125 108 135 L105 186 Q105 193 98 193 L58 193 Q52 193 52 186Z" fill="#2a2440" />
+            <path d="M57 136 Q57 130 63 130 L95 131 Q101 131 101 137 L99 181 Q99 187 94 187 L62 187 Q58 187 58 181Z" fill="#3a3158" />
+            <rect x="65" y="152" width="28" height="4" rx="2" fill="#ff4fa3" />
+            <rect x="75" y="187" width="8" height="6" fill="#4a4a55" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="sunbeam" aria-hidden="true"></div>
+      <div class="lamp-light" aria-hidden="true"></div>
+      <div class="screen-glow" aria-hidden="true"></div>
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="dim" aria-hidden="true"></div>
+    </div><!-- /scene -->
+    </div>
+  </div>
+
+  <button id="backBtn" class="back-btn" hidden>↩ Odaya dön</button>
+
+  <!-- CV: çekmecedeki kâğıda tıklayınca yakınlaşır -->
+  <div class="cv-overlay" id="cvOverlay" hidden>
+    <article class="cv-sheet" id="cvSheet" aria-label="Özgeçmiş">
+      <button class="cv-close" id="cvClose" aria-label="CV'yi kapat">✕</button>
+      <header class="cv-head">
+        <h2>CENGİZ BAHADIR KAYA</h2>
+        <p>Maltepe, İstanbul, Türkiye • <a href="mailto:Cengizbahadirr@hotmail.com">Cengizbahadirr@hotmail.com</a> • +90 531 790 27 63 • <a href="https://www.linkedin.com/in/cengizbahadirkaya" target="_blank" rel="noopener">LinkedIn</a> • <a href="https://github.com/cengizbahadirr" target="_blank" rel="noopener">Github</a></p>
+      </header>
+
+      <section>
+        <h3>Eğitim</h3>
+        <div class="cv-row"><b>SÜLEYMAN DEMİREL ÜNİVERSİTESİ</b><span>Isparta, Türkiye</span></div>
+        <div class="cv-row sub"><i>Bilgisayar Mühendisliği Lisans Programı — GNO: 3.01/4.00</i><span>2022 – 2026</span></div>
+      </section>
+
+      <section>
+        <h3>Deneyim</h3>
+        <div class="cv-row"><b>HALKBANK GENEL MÜDÜRLÜĞÜ</b><span>İstanbul, Türkiye</span></div>
+        <div class="cv-row sub"><i>Bilişim Teknolojileri Stajyeri</i><span>Temmuz 2024 – Ağustos 2024</span></div>
+        <ul>
+          <li>API entegrasyon süreçlerinde görev alarak servisler arası veri alışverişinin test edilmesine ve dokümante edilmesine destek verdi.</li>
+          <li>REST API uç noktalarının fonksiyonel testlerini gerçekleştirdi; tespit edilen hataları ilgili ekiplere raporladı.</li>
+          <li>Postman gibi araçlarla API isteklerini test ederek geliştirme sürecine geri bildirim sağladı.</li>
+          <li>Kurumsal bir bankacılık ortamında API mimarisi, veri güvenliği ve entegrasyon süreçleri hakkında pratik deneyim kazandı.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Liderlik ve Faaliyetler</h3>
+        <div class="cv-row"><b>Bilgisayar Topluluğu</b><span>Isparta, Türkiye</span></div>
+        <div class="cv-row sub"><i>Etkinlik Departmanı Başkanı</i><span>2024 – 2026</span></div>
+        <ul>
+          <li>Kariyer günleri organize ederek öğrencileri sektör profesyonelleri ile bir araya getirdi.</li>
+          <li>Alanında başarılı isimlerle iletişime geçip okula konuşmacı olarak davet ederek teknik ve kariyer odaklı seminerler düzenledi.</li>
+          <li>Etkinlik planlama, paydaş iletişimi ve organizasyon süreçlerini baştan sona yönetti.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Projeler</h3>
+        <div class="cv-row"><b>Lojistik Yönetim Sistemi (LYS)</b></div>
+        <ul>
+          <li>Tehlikeli madde taşımacılığında risk tabanlı rota optimizasyonu için PHP, MariaDB ve Leaflet.js kullanılan web tabanlı bir lojistik yönetim sistemi geliştirdi.</li>
+          <li>Akıllı rota planlama ve güzergah sapma alarmı gibi özellikleri içeren sistemin arayüz ve veritabanı tasarımına katkı sağladı.</li>
+        </ul>
+        <div class="cv-row"><b>Enflasyon Takip Uygulaması</b></div>
+        <ul>
+          <li>Next.js, TypeScript ve Tailwind CSS kullanarak enflasyon verilerini görselleştiren bir web uygulaması geliştirdi; Vercel üzerinden canlıya aldı.</li>
+        </ul>
+        <div class="cv-row"><b>Sync Wallet — Kişisel Finans ve Ortak Gider Uygulaması</b></div>
+        <ul>
+          <li>Flutter ve Dart ile geliştirilen, Firebase Authentication ve Cloud Firestore ile entegre çalışan bir mobil finans uygulaması geliştirdi.</li>
+          <li>Provider ile state management, gerçek zamanlı senkronizasyon için StreamBuilder ve otomatik borç/bakiye hesaplama modüllerini uyguladı.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Yetenekler</h3>
+        <p><b>Programlama &amp; Web:</b> TypeScript, Dart, SQL, Next.js, React, Tailwind CSS</p>
+        <p><b>Mobil &amp; Backend:</b> Flutter, Firebase (Authentication, Firestore)</p>
+        <p><b>Sanallaştırma:</b> VMware, VirtualBox, sanal makine kurulumu ve yapılandırması, sanal ağ ayarları</p>
+        <p><b>Araçlar:</b> Git &amp; GitHub, Postman</p>
+        <p><b>Diller:</b> Türkçe (Anadil), İngilizce (B2)</p>
+      </section>
+    </article>
+  </div>
+  <button id="soundBtn" class="sound-btn" aria-pressed="true" title="Ses aç/kapa">
+    <span class="on">🔊</span><span class="off">🔇</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
