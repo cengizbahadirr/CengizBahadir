@@ -186,7 +186,6 @@
                   <span class="clock" id="clock">00:00</span>
                 </div>
               </div>
-              <div class="scanlines" aria-hidden="true"></div>
               <div class="glare" aria-hidden="true"></div>
             </div>
           </div>
@@ -225,6 +224,7 @@
       <!-- ===== SEN: masada oturan genç (yandan) ===== -->
       <div class="kid obj typing" id="kid" role="img" aria-label="Ben (animasyon hâli), masada bilgisayar başında">
         <div class="bubble" id="bubble"></div>
+        <div class="kid-card">
         <svg class="kid-svg" viewBox="0 0 160 240" aria-hidden="true">
           <defs>
             <linearGradient id="discG" x1="0" y1="0" x2="1" y2="1">
@@ -310,34 +310,46 @@
             <g class="head">
               <g transform="translate(4 -4)">
                 <!-- 3/4 arkadan kafa: tepesi hafif dökük -->
+                <!-- 3/4 arkadan kafa: üstte hacimli kıvırcık saç, sakal -->
                 <g class="head-back">
                   <circle class="skin" cx="74" cy="56" r="23" />
                   <circle class="skin" cx="97" cy="60" r="2.6" />
-                  <path class="hair" d="M51 56 Q48 29 74 29 Q95 29 99 46 Q93 44 88 47 Q85 52 86 60 Q84 72 74 78 Q58 80 52 68 Q49 62 51 56Z" />
-                  <ellipse class="crown" cx="70" cy="37" rx="11" ry="6.5" fill="url(#crownG)" />
-                  <path class="hair-thin" d="M63 35 Q67 32 71 34 M70 39 Q74 35 78 37 M65 39 Q68 37 70 39 M72 33 Q75 31 77 33" />
-                  <path d="M56 48 Q64 44 72 47 M56 60 Q64 57 72 59" stroke="rgba(0,0,0,.18)" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                  <path class="beard" d="M85 62 Q84 70 88 74.5 Q93 78 98.5 71 Q100 65 98.5 57 Q96 63 92 64 Q88 65 85 62Z" />
+                  <path class="hair" d="M51 50 Q49 66 58 74 Q66 80 76 78 Q83 74 85.5 66 L86 50Z" />
+                  <path class="hair" d="M50 55 Q45 44 51 35 Q49 26 57 23 Q60 15 68 17 Q74 11 81 16 Q89 13 92 20 Q100 22 99 31 Q103 37 99 44 Q94 43 90 46 Q86 50 86 55 Q76 59 64 58 Q55 59 50 55Z" />
+                  <ellipse class="crown" cx="72" cy="30" rx="8" ry="4.5" fill="url(#crownG)" />
+                  <path class="curls" d="M54 33 q1 -4 5 -3 M62 25 q3 -2 4 1 M71 19.5 q2 -3 5 -1 M86 21 q1 -3 4 -2 M93 27 q2 -1 3 2 M58 42 q2 -3 5 -2 M66 37 q1 -2 3 0 M80 31 q3 -3 5 0 M89 38 q1 -3 4 -1 M60 50 q3 -2 5 1 M71 47 q2 -3 4 -1 M78 41 q1 -2 4 0 M95 37 q1 -2 2 1" />
                   <ellipse class="skin" cx="86.5" cy="59" rx="3.6" ry="5.4" />
                   <path d="M86 56 Q88 59 86 62" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2" />
+                  <circle class="earring" cx="86.2" cy="54.2" r="1.5" />
+                  <circle class="earring" cx="87" cy="64.8" r="1.3" />
                   <g class="glasses"><line x1="88" y1="54" x2="98" y2="53" stroke="#1a1430" stroke-width="1.8" /><path d="M98 48 L99 58" stroke="#1a1430" stroke-width="2" /></g>
                 </g>
                 <!-- dönünce yüz (profil) -->
                 <g class="head-face">
-              <path class="hair" d="M51 56 Q48 30 72 30 Q92 29 98 46 L52 72 Q49 64 51 56Z" />
-              <circle class="skin" cx="74" cy="56" r="23" />
-              <circle class="skin" cx="97" cy="61" r="3.6" />
-              <circle class="skin" cx="67" cy="58" r="5.2" />
-              <path d="M66 55 Q69 58 66 61" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.4" />
-              <g class="eyes"><ellipse cx="87" cy="53" rx="2.7" ry="3.5" fill="#1a1430" /><circle cx="88" cy="51.6" r=".9" fill="#fff" /></g>
-              <path d="M83 46 Q88 44 92 46" fill="none" stroke="#3a2418" stroke-width="1.6" stroke-linecap="round" />
-              <ellipse cx="84" cy="64" rx="4" ry="2.2" fill="#ff7aa8" opacity=".45" />
-              <path d="M88 69.5 Q92 72 95.5 68.5" fill="none" stroke="#1a1430" stroke-width="1.8" stroke-linecap="round" />
-              <g class="glasses">
-                <circle cx="87" cy="53" r="6.5" fill="none" stroke="#1a1430" stroke-width="1.8" />
-                <line x1="80.5" y1="52" x2="68" y2="54" stroke="#1a1430" stroke-width="1.8" />
-              </g>
-              <path class="hair" d="M50 58 Q46 28 74 29 Q96 30 100 48 Q94 41 86 43 Q82 48 75 44 Q72 50 64 48 Q62 56 58 62 Q54 74 50 58Z" />
-                  <ellipse class="crown" cx="69" cy="31.5" rx="7" ry="3" fill="url(#crownG)" />
+                  <path class="hair" d="M51 48 Q50 64 58 72 L67 64 Q64 56 67 46Z" />
+                  <circle class="skin" cx="74" cy="56" r="23" />
+                  <circle class="skin" cx="97" cy="61" r="3.6" />
+                  <path class="beard" d="M63 59 Q63.5 71 71 77.5 Q80 83 90 79 Q97.5 76 98.5 70 Q94 72 90 70.5 Q85 68.5 80 70 Q74 68 72 62 Q70 58 66 57Z" />
+                  <path class="beard" d="M85.5 67.6 Q91 64.2 98.4 66.4 Q94.5 69.2 88 69.2Z" />
+                  <path d="M89.5 71.6 Q92.5 72.6 95.5 71.4" stroke="#b9786a" stroke-width="1.4" fill="none" stroke-linecap="round" />
+                  <circle class="skin" cx="67" cy="58" r="5.2" />
+                  <path d="M66 55 Q69 58 66 61" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.4" />
+                  <circle class="earring" cx="65.2" cy="53.4" r="1.5" />
+                  <circle class="earring" cx="67.4" cy="63.4" r="1.3" />
+                  <g class="eyes">
+                    <ellipse cx="87.5" cy="53" rx="2.7" ry="3.1" fill="#fff" />
+                    <ellipse cx="88.4" cy="53" rx="1.9" ry="2.4" fill="#7a6a3a" />
+                    <circle cx="88.7" cy="53" r="1" fill="#1a1430" />
+                  </g>
+                  <path d="M80.5 46.6 Q87 43.2 93.5 45.8" fill="none" stroke="var(--hair)" stroke-width="2.8" stroke-linecap="round" />
+                  <g class="glasses">
+                    <circle cx="87" cy="53" r="6.5" fill="none" stroke="#1a1430" stroke-width="1.8" />
+                    <line x1="80.5" y1="52" x2="68" y2="54" stroke="#1a1430" stroke-width="1.8" />
+                  </g>
+                  <path class="hair" d="M50 58 Q45 46 50 37 Q49 27 58 24 Q62 16 71 18 Q77 12 84 17 Q93 15 95 23 Q101 27 98 35 Q96 41 91 41 Q86 38 82 42 Q76 41 71 45 Q66 46 63 51 Q58 53 55 60 Q52 62 50 58Z" />
+                  <ellipse class="crown" cx="70" cy="27" rx="7" ry="3" fill="url(#crownG)" />
+                  <path class="curls" d="M53 36 q1 -4 5 -3 M62 26 q3 -2 4 1 M72 20 q2 -3 5 -1 M85 21 q1 -3 4 -2 M91 28 q2 -1 3 2 M57 45 q2 -3 5 -2 M67 38 q1 -2 3 0 M79 33 q3 -3 5 0" />
                 </g>
               </g>
             </g>
@@ -351,6 +363,87 @@
             <rect x="75" y="187" width="8" height="6" fill="#4a4a55" />
           </g>
         </svg>
+        <!-- bize dönünce: önden görünüm -->
+        <svg class="kid-front" viewBox="0 0 160 240" aria-hidden="true">
+          <path d="M44 120 Q44 106 56 106 L100 106 Q112 106 112 120 L112 184 L44 184Z" fill="#2a2440" />
+          <path d="M50 122 Q50 112 58 112 L98 112 Q106 112 106 122 L106 178 L50 178Z" fill="#3a3158" />
+          <g class="chair">
+            <rect x="74" y="188" width="8" height="26" fill="#4a4a55" />
+            <path d="M78 214 L36 224 M78 214 L118 224 M78 214 L56 231 M78 214 L100 231" stroke="#33333d" stroke-width="5" stroke-linecap="round" />
+            <circle cx="36" cy="226" r="5" fill="#1d1d22" /><circle cx="118" cy="226" r="5" fill="#1d1d22" />
+            <circle cx="56" cy="233" r="5" fill="#1d1d22" /><circle cx="100" cy="233" r="5" fill="#1d1d22" />
+          </g>
+          <path d="M34 178 Q34 170 46 170 L112 170 Q122 170 122 178 L122 186 Q122 192 112 192 L44 192 Q34 192 34 186Z" fill="#2a2440" />
+          <!-- baldırlar + ayakkabılar (bize dönük) -->
+          <g class="leg">
+            <rect class="pants" x="56" y="182" width="16" height="30" rx="6" />
+            <path d="M52 216 L52 210 Q52 204 63 204 Q75 204 75 210 L75 216Z" fill="#141416" />
+            <path d="M53.5 212 L56 206.5 M56 213 L58.5 207 M58.5 214 L61 207.5" stroke="#f4f4f4" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M60 205.5 Q63.5 203.8 67 205.5" stroke="#f4f4f4" stroke-width="1.2" fill="none" />
+            <rect x="51" y="215" width="25" height="4" rx="1.5" fill="#8a5a36" />
+          </g>
+          <g class="leg">
+            <rect class="pants" x="84" y="182" width="16" height="30" rx="6" />
+            <path d="M81 216 L81 210 Q81 204 93 204 Q104 204 104 210 L104 216Z" fill="#141416" />
+            <path d="M102.5 212 L100 206.5 M100 213 L97.5 207 M97.5 214 L95 207.5" stroke="#f4f4f4" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M89 205.5 Q92.5 203.8 96 205.5" stroke="#f4f4f4" stroke-width="1.2" fill="none" />
+            <rect x="80" y="215" width="25" height="4" rx="1.5" fill="#8a5a36" />
+          </g>
+          <!-- uyluklar (öne doğru) -->
+          <rect class="pants" x="52" y="168" width="25" height="22" rx="9" />
+          <rect class="pants" x="79" y="168" width="25" height="22" rx="9" />
+          <!-- gövde: siyah kapüşonlu, hafif göbek -->
+          <g class="upper">
+            <rect class="skin" x="71" y="68" width="14" height="24" rx="4" />
+            <path class="shirt" d="M50 98 Q62 88 78 88 Q94 88 106 98 Q112 112 112 130 Q117 150 112 168 Q108 178 100 180 L56 180 Q48 178 44 168 Q39 150 44 130 Q44 112 50 98Z" />
+            <ellipse cx="78" cy="150" rx="25" ry="20" fill="rgba(255,255,255,.05)" />
+            <path class="shirt-dark" d="M45 166 Q78 176 111 166 L109 176 Q78 186 47 176Z" />
+            <path class="shirt-dark" d="M58 142 L98 142 L104 166 Q78 172 52 166Z" opacity=".75" />
+            <path class="shirt-dark" d="M58 93 Q78 106 98 93 Q101 101 93 107 Q78 114 63 107 Q55 101 58 93Z" />
+            <path d="M72 105 L70.5 126 M84 105 L85.5 126" stroke="#d9dde4" stroke-width="1.3" stroke-linecap="round" />
+            <rect x="69.3" y="125" width="2.4" height="4" rx="1" fill="#9aa0aa" />
+            <rect x="84.3" y="125" width="2.4" height="4" rx="1" fill="#9aa0aa" />
+            <!-- kollar, eller dizlerde -->
+            <g transform="rotate(-9 47 104)">
+              <rect class="shirt" x="40" y="98" width="14" height="62" rx="7" />
+              <rect class="shirt-dark" x="40" y="152" width="14" height="8" rx="3" />
+              <circle class="skin" cx="47" cy="165" r="6.5" />
+            </g>
+            <g transform="rotate(9 109 104)">
+              <rect class="shirt" x="102" y="98" width="14" height="62" rx="7" />
+              <rect class="shirt-dark" x="102" y="152" width="14" height="8" rx="3" />
+              <circle class="skin" cx="109" cy="165" r="6.5" />
+            </g>
+            <!-- kafa (önden) -->
+            <g class="head-front">
+              <path class="hair" d="M54 60 Q49 42 57 29 Q67 18 79 18 Q93 18 100 29 Q107 42 102 60 Q98 50 96 44 L60 44 Q58 50 54 60Z" />
+              <ellipse class="skin" cx="55.5" cy="59" rx="3.6" ry="5.6" />
+              <ellipse class="skin" cx="100.5" cy="59" rx="3.6" ry="5.6" />
+              <circle class="earring" cx="54.6" cy="54" r="1.5" />
+              <circle class="earring" cx="55.4" cy="64.6" r="1.3" />
+              <ellipse class="skin" cx="78" cy="57" rx="22" ry="24" />
+              <path class="beard" d="M56.5 57 Q56.5 74 64 80.5 Q78 88 92 80.5 Q99.5 74 99.5 57 Q98 65 94 70 Q87 66 78 67.5 Q69 66 62 70 Q58 65 56.5 57Z" />
+              <path class="beard" d="M68.5 71 Q78 65.5 87.5 71 Q83 73 78 72 Q73 73 68.5 71Z" />
+              <path d="M73.5 76 Q78 78.2 82.5 76" stroke="#b9786a" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              <path d="M78 57 Q76.5 63 75 65.5 Q78 67.3 81 65.5" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.3" stroke-linecap="round" />
+              <g class="eyes-f">
+                <ellipse cx="70" cy="55" rx="2.9" ry="3.1" fill="#fff" /><ellipse cx="86" cy="55" rx="2.9" ry="3.1" fill="#fff" />
+                <circle cx="70" cy="55.2" r="2" fill="#7a6a3a" /><circle cx="86" cy="55.2" r="2" fill="#7a6a3a" />
+                <circle cx="70" cy="55.2" r="1" fill="#1a1430" /><circle cx="86" cy="55.2" r="1" fill="#1a1430" />
+              </g>
+              <path d="M63.5 49 Q69.5 45.6 75 48" fill="none" stroke="var(--hair)" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M81 48 Q86.5 45.6 92.5 49" fill="none" stroke="var(--hair)" stroke-width="2.8" stroke-linecap="round" />
+              <g class="glasses">
+                <circle cx="70" cy="55" r="6" fill="none" stroke="#1a1430" stroke-width="1.6" />
+                <circle cx="86" cy="55" r="6" fill="none" stroke="#1a1430" stroke-width="1.6" />
+                <path d="M76 54.5 Q78 53 80 54.5" fill="none" stroke="#1a1430" stroke-width="1.6" />
+              </g>
+              <path class="hair" d="M55.5 53 Q52 41 57.5 32 Q58.5 24 66.5 22 Q70.5 15 78.5 17 Q86.5 14 91.5 21 Q99.5 23 100 31 Q104.5 41 100.5 53 Q98.5 45 94.5 41 Q89.5 37.5 84.5 39.5 Q79.5 35.5 74.5 38.5 Q68.5 36.5 63.5 40.5 Q57.5 44 55.5 53Z" />
+              <path class="curls" d="M59 33 q1 -4 5 -3 M67 25 q3 -2 4 1 M76 20 q2 -3 5 -1 M86 22 q1 -3 4 -2 M93 29 q2 -1 3 2 M62 40 q2 -3 5 -2 M72 34 q1 -2 3 0 M81 33 q3 -3 5 0 M91 37 q1 -3 4 -1" />
+            </g>
+          </g>
+        </svg>
+        </div>
       </div>
 
       <div class="sunbeam" aria-hidden="true"></div>

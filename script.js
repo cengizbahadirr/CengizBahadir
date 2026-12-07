@@ -10,8 +10,8 @@ const PROFILE = {
 
 // Karakteri kendine benzet: renkleri değiştir
 const AVATAR = {
-  skin: "#f2c9a0",       // ten rengi
-  hair: "#3a2418",       // saç rengi
+  skin: "#eecbb0",       // ten rengi
+  hair: "#4a3527",       // saç & sakal rengi (hafif kumral)
   shirt: "#26262b",      // sweatshirt (siyah kapüşonlu)
   shirtDark: "#141417",  // kapüşon / manşetler
   pants: "#2f4a7a",      // pantolon
@@ -61,6 +61,42 @@ const PROJECTS = [
     c2: "#fde047",
     description:
       "Firebase Authentication ve Cloud Firestore ile çalışan bir mobil finans uygulaması. Provider ile state management, StreamBuilder ile gerçek zamanlı senkronizasyon ve otomatik borç/bakiye hesaplama modülleri.",
+    tags: ["Flutter", "Dart", "Firebase"],
+    demo: "",
+    code: "https://github.com/cengizbahadirr",
+  },
+  {
+    title: "CenKen",
+    file: "cenken.app",
+    subtitle: "iOS Sayı Bulmacası",
+    year: "",
+    emoji: "🧮",
+    icon: "assets/img/cenken-icon.png",
+    video: "assets/video/cenken.mp4",
+    poster: "assets/video/cenken.jpg",
+    appstore: "https://apps.apple.com/tr/app/cenken/id6837734171?l=tr",
+    c1: "#e8a33a",
+    c2: "#6f9f78",
+    description:
+      "SwiftUI ile geliştirdiğim KenKen (Calcudoku) tarzı bir sayı bulmacası. N×N ızgarada her rakam her satır ve sütunda yalnızca bir kez kullanılır; kafeslerdeki işlemi ve hedef sayıyı tutturman gerekir. Kolay, Orta ve Zor seviyeler sırayla açılır; ipucu ve not modu var. Her bulmacanın tek bir çözümü var ve tahmin etmeden, mantıkla çözülebiliyor.",
+    tags: ["Swift", "SwiftUI", "iOS"],
+    demo: "",
+    code: "",
+  },
+  {
+    title: "Cosin",
+    file: "cosin.app",
+    subtitle: "Ders, Ödev ve Soru Takibi",
+    year: "",
+    emoji: "📚",
+    icon: "assets/img/cosin-icon.png",
+    video: "assets/video/cosin.mp4",
+    poster: "assets/video/cosin.jpg",
+    appstore: "https://apps.apple.com/tr/app/cosin-ders-takibi/id6839733342?l=tr",
+    c1: "#2f7de1",
+    c2: "#7cc4ff",
+    description:
+      "Öğretmenler, öğrenciler ve veliler için Flutter ile geliştirdiğim ders takip uygulaması. Öğretmen, öğrencilerini WhatsApp'tan gönderilen kodla ekliyor; haftalık ve aylık takvim, saat değişikliği talepleri, dosyalı ödevler, soru-cevap ve hatırlatmalar tek yerde. Öğrenci ve veliler kodla katılıyor. Firebase altyapılı ve reklamsız; iOS ve Android'de.",
     tags: ["Flutter", "Dart", "Firebase"],
     demo: "",
     code: "",
@@ -120,7 +156,7 @@ PROJECTS.forEach((p, i) => {
     <div class="disc"></div>
     <div class="cover">
       <span class="num">CD 0${i + 1}</span>
-      <span class="emoji">${p.emoji}</span>
+      <span class="emoji">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : p.emoji}</span>
       <span class="t">${esc(p.title)}</span>
     </div>`;
   b.addEventListener("click", () => insert(i));
@@ -239,20 +275,47 @@ function showLoading(i) {
 }
 function showProject(i) {
   const p = PROJECTS[i];
-  const hero = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} ekran görüntüsü">` : `<span>${p.emoji}</span>`;
+  const hero = p.video
+    ? `<video playsinline preload="metadata" poster="${esc(p.poster || "")}" src="${esc(p.video)}"></video>
+       <button class="vid-play" type="button" aria-label="Videoyu oynat">▶</button>
+       <button class="vid-full" type="button" aria-label="Tam ekran">⛶</button>
+       <span class="vid-bar"><i></i></span>`
+    : p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} ekran görüntüsü">` : `<span>${p.emoji}</span>`;
+  const heroBox = `<div class="proj-hero${p.video ? " has-video" : ""}" style="--c1:${p.c1};--c2:${p.c2}">${hero}</div>`;
   openWindow(
     `💾 ${esc(p.file)}`,
-    `<div class="proj-hero" style="--c1:${p.c1};--c2:${p.c2}">${hero}</div>
-     <p class="proj-title">${esc(p.title)}</p>
+    `${p.video ? `<div class="proj-split">${heroBox}<div class="proj-info">` : heroBox}
+     <div class="proj-head"><p class="proj-title">${p.icon ? `<img class="app-icon" src="${esc(p.icon)}" alt="">` : ""}${esc(p.title)}</p>${p.appstore ? `<a class="appstore" href="${esc(p.appstore)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.67 1.37-.58.67-1.09 1.76-.95 2.8 1.01.08 2.05-.52 2.68-1.28z"/></svg><span><small>App Store'dan</small>İndir</span></a>` : ""}</div>
      <p class="proj-sub">${esc(p.subtitle)}${p.year ? " · " + esc(p.year) : ""}</p>
      <p>${esc(p.description)}</p>
      <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
      <div class="actions">
        ${p.demo ? `<a class="primary" href="${esc(p.demo)}" target="_blank" rel="noopener">▶ DEMO</a>` : ""}
        ${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">&lt;/&gt; KOD</a>` : ""}
-     </div>`,
+     </div>${p.video ? "</div></div>" : ""}`,
     p.file
   );
+  win.querySelector(".win-body").classList.toggle("split", !!p.video);
+  if (p.video) wireVideo(win.querySelector(".proj-hero"));
+}
+
+/* Proje tanıtım videosu: tıkla oynat / duraklat, tam ekran */
+function wireVideo(hero) {
+  const v = hero.querySelector("video");
+  const bar = hero.querySelector(".vid-bar i");
+  const toggle = (e) => { e.stopPropagation(); v.paused ? v.play() : v.pause(); };
+  v.addEventListener("click", toggle);
+  hero.querySelector(".vid-play").addEventListener("click", toggle);
+  v.addEventListener("play", () => hero.classList.add("playing"));
+  v.addEventListener("pause", () => hero.classList.remove("playing"));
+  v.addEventListener("ended", () => hero.classList.remove("playing"));
+  v.addEventListener("timeupdate", () => { bar.style.width = (v.currentTime / v.duration) * 100 + "%"; });
+  hero.querySelector(".vid-full").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (v.requestFullscreen) v.requestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    v.play();
+  });
 }
 
 /* =========================================================
@@ -407,6 +470,7 @@ async function insert(i) {
   if (busy) { say("Bir saniye, elim dolu 😅", 1400); return; }
   if (current === i) { zoomIn(); return; }
   busy = true;
+  await faceDesk();
   finishBoot();
   await zoomOut();
   caseEls.forEach((c) => c.classList.remove("active"));
@@ -441,6 +505,7 @@ async function insert(i) {
 async function eject() {
   if (current === null || busy) return;
   busy = true;
+  await faceDesk();
   await zoomOut();
   const old = current;
   say("Tamam, kaldırıyorum.");
@@ -462,14 +527,33 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") { if (cvOpen) closeCV(); else zoomOut(); }
 });
 
-let greetTimer;
-kid.addEventListener("click", (e) => {
+/* Tıklayınca sandalyesiyle birlikte döner: hep aynı yöne, tam tur */
+const kidCard = kid.querySelector(".kid-card");
+const TURN_MS = 900;
+let kidTurn = 0;
+let turning = false;
+async function turnKid() {
+  turning = true;
+  kidTurn += 180;
+  kidCard.style.transform = `rotateY(${kidTurn}deg)`;
+  kid.classList.toggle("facing", kidTurn % 360 !== 0);
+  await sleep(TURN_MS);
+  turning = false;
+}
+async function faceDesk() {
+  while (turning) await sleep(50);
+  if (kid.classList.contains("facing")) {
+    bubble.classList.remove("show");
+    await turnKid();
+  }
+}
+kid.addEventListener("click", async (e) => {
   e.stopPropagation();
-  if (busy) return;
-  clearTimeout(greetTimer);
-  kid.classList.add("greet");
-  say("Merhaba, ben Cengiz Bahadır!", 1800);
-  greetTimer = setTimeout(() => kid.classList.remove("greet"), 1800);
+  if (busy || turning) return;
+  const toMe = !kid.classList.contains("facing");
+  if (!toMe) bubble.classList.remove("show");
+  await turnKid();
+  if (toMe && kid.classList.contains("facing")) say("Merhaba, ben Cengiz Bahadır!", 2200);
 });
 
 /* ---------- Pencere: perde & ay/güneş ---------- */
